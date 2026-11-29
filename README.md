@@ -3,7 +3,7 @@
 > **A GitHub Pages site hosting a diverse collection of web applications, financial tools, AI integrations, data scrapers, and experimental projects.**
 
 <!-- START_LAST_UPDATED -->
-_Last updated: 2026-11-26 14:56 UTC_
+_Last updated: 2026-11-29 06:05 UTC_
 <!-- END_LAST_UPDATED -->
 
 ## Repository Stats
@@ -13,22 +13,22 @@ _Last updated: 2026-11-26 14:56 UTC_
 |--------|-------|
 | 📁 Project Directories | 185 |
 | ⚙️ GitHub Actions Workflows | 71 |
-| 📝 Total Commits | 153607 |
+| 📝 Total Commits | 153720 |
 <!-- END_REPO_STATS -->
 
 ## Recent Activity
 <!-- START_RECENT_ACTIVITY -->
-- [`eb2aa20c54`](https://github.com/majixai/majixai.github.io/commit/eb2aa20c54461534312c71c751f94e56fc5733dd) -- 2026-11-26 -- github-actions[bot] -- dji-ohlc: TF OHLC update [scheduled] — 2026-11-26 14:41 UTC -- [Open page](https://majixai.github.io/dji_ohlc_tensorflow/)
-- [`902f79ec9a`](https://github.com/majixai/majixai.github.io/commit/902f79ec9aee9aab525b2c8bcf5b353e22e3f516) -- 2026-11-26 -- github-actions[bot] -- projection: Update S&P 500 closing projection - 2026-11-26 14:20:30 UTC -- [Open page](https://majixai.github.io/sp_closing_projection/)
-- [`d0d551478f`](https://github.com/majixai/majixai.github.io/commit/d0d551478f3034235efef86655f7229c423fbd2c) -- 2026-11-26 -- github-actions[bot] -- dji-ohlc: TF OHLC update [scheduled] — 2026-11-26 13:31 UTC -- [Open page](https://majixai.github.io/dji_ohlc_tensorflow/)
-- [`9e41026b6c`](https://github.com/majixai/majixai.github.io/commit/9e41026b6c4b0e1ba6b88947985e4c48d4a150fb) -- 2026-11-26 -- github-actions[bot] -- prediction: Update SPY market prediction - 2026-11-26 10:56:45 UTC -- [Open page](https://majixai.github.io/market_prediction/)
-- [`6abed7e17d`](https://github.com/majixai/majixai.github.io/commit/6abed7e17d191186e0770da8e259919cfd7dc26a) -- 2026-11-26 -- github-actions[bot] -- dji-ohlc: TF OHLC update [scheduled] — 2026-11-26 10:36 UTC -- [Open page](https://majixai.github.io/dji_ohlc_tensorflow/)
+- [`d2b66accca`](https://github.com/majixai/majixai.github.io/commit/d2b66accca9e25d196e83a3dd87462e5287e925c) -- 2026-11-29 -- github-actions[bot] -- data: Update projects.json - 2026-11-29 05:29:52 UTC -- [Open page](https://majixai.github.io/router/)
+- [`602c3bb64f`](https://github.com/majixai/majixai.github.io/commit/602c3bb64fc6353c8e938a711e5598e4ba492c2f) -- 2026-11-29 -- github-actions[bot] -- data: omnibus — tensor forecast 2026-11-29 04:00:45 UTC -- [Open page](https://majixai.github.io/tradingview_integration/)
+- [`5f215c7fb8`](https://github.com/majixai/majixai.github.io/commit/5f215c7fb85ca765b2e5cf7ae657ba57dd42314d) -- 2026-11-29 -- github-actions[bot] -- data: omnibus — neural snapshot 2026-11-29 04:00:43 UTC -- [Open page](https://majixai.github.io/data/)
+- [`61b2df43ff`](https://github.com/majixai/majixai.github.io/commit/61b2df43ff288748e08b230b4c673030326c40f0) -- 2026-11-29 -- github-actions[bot] -- data: omnibus — sp projection 2026-11-29 03:59:33 UTC -- [Open page](https://majixai.github.io/sp_closing_projection/)
+- [`3c3d277d77`](https://github.com/majixai/majixai.github.io/commit/3c3d277d77f0209552d0499d5b0a24ebc03bf94e) -- 2026-11-29 -- github-actions[bot] -- data: omnibus — yfinance snapshot 2026-11-29 03:59:34 UTC -- [Open page](https://majixai.github.io/data/)
 <!-- END_RECENT_ACTIVITY -->
 
 ## Biggest Updates
 <!-- START_BIGGEST_UPDATES -->
-- **Biggest update today:** `d5e0842` — 2026-11-26 — **github-actions[bot]** — data: Update index data - 2026-11-26 09:26:28 UTC  
-  _52634 lines changed (51544+ / 1090-)_
+- **Biggest update today:** `4fdcca8` — 2026-11-29 — **github-actions[bot]** — data: Update commit_advisor insights – 2026-11-29 01:09:41 UTC  
+  _897 lines changed (228+ / 669-)_
 - **Biggest update this week:** `864796b` — 2026-11-24 — **github-actions[bot]** — data: Update index data - 2026-11-24 10:56:00 UTC  
   _54601 lines changed (53512+ / 1089-)_
 - **Biggest update this month:** `384c757` — 2026-11-20 — **github-actions[bot]** — data: Update index data - 2026-11-20 08:26:12 UTC  
