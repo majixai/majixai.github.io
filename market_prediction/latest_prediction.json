@@ -1,42 +1,42 @@
 {
   "ticker": "SPY",
-  "timestamp": "2026-12-02T02:40:43.135413",
-  "current_price": 732.92,
+  "timestamp": "2026-12-03T01:06:41.888574",
+  "current_price": 738.7,
   "forecast_minutes": 60,
   "data_sources": {
     "ticker": "SPY",
     "source_chain": [
       "data/*/*.dat"
     ],
-    "yfinance_points": 500,
+    "yfinance_points": 502,
     "scrape_points": 0,
     "used_fallback": false,
     "current_price_source": "yfinance"
   },
   "technical_indicators": {
-    "rsi": 42.78,
+    "rsi": 41.93,
     "macd": {
-      "line": -10.1307,
-      "signal": -9.1176,
-      "histogram": -1.0131
+      "line": -6.8991,
+      "signal": -6.2092,
+      "histogram": -0.6899
     },
     "bollinger_bands": {
-      "upper": 774.23,
-      "middle": 737.14,
-      "lower": 700.05
+      "upper": 771.26,
+      "middle": 735.7,
+      "lower": 700.14
     }
   },
   "bsm_analysis": {
     "greeks": {
-      "delta": 0.5375,
-      "gamma": 0.006881,
-      "theta": -0.4352,
-      "vega": 0.8346,
-      "rho": 0.3036
+      "delta": 0.5379,
+      "gamma": 0.007209,
+      "theta": -0.4184,
+      "vega": 0.8411,
+      "rho": 0.3072
     },
-    "atm_call_price": 24.58,
-    "atm_put_price": 21.43,
-    "implied_move": 0.67
+    "atm_call_price": 23.55,
+    "atm_put_price": 20.37,
+    "implied_move": 0.64
   },
   "prediction": {
     "signal": "NEUTRAL",
@@ -50,23 +50,23 @@
       "RSI is neutral; align entries with volatility bands and trend context.",
       "Volatility is moderate; standard risk sizing is appropriate."
     ],
-    "target_price": 733.35,
-    "support": 730.17,
-    "resistance": 736.57
+    "target_price": 738.66,
+    "support": 735.6,
+    "resistance": 741.45
   },
   "simulation": {
     "statistics": {
-      "mean": 733.3479816691184,
-      "std": 4.880385643948835,
-      "p05": 725.3814482426759,
-      "p25": 730.1670857130171,
-      "p50": 733.1554976422808,
-      "p75": 736.5685800815961,
-      "p95": 741.6482490294959,
-      "min": 717.6011590530449,
-      "max": 748.4590447936424
+      "mean": 738.6622299018271,
+      "std": 4.745593745936146,
+      "p05": 730.9089632403488,
+      "p25": 735.603741921482,
+      "p50": 738.6730932768362,
+      "p75": 741.4496377224498,
+      "p95": 746.7356191857816,
+      "min": 723.1758733646568,
+      "max": 753.8198170059458
     },
     "simulations": 1000,
-    "volatility": 0.2747
+    "volatility": 0.2601
   }
 }
