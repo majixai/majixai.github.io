@@ -3,7 +3,7 @@
 > **A GitHub Pages site hosting a diverse collection of web applications, financial tools, AI integrations, data scrapers, and experimental projects.**
 
 <!-- START_LAST_UPDATED -->
-_Last updated: 2026-12-04 14:37 UTC_
+_Last updated: 2026-12-06 03:54 UTC_
 <!-- END_LAST_UPDATED -->
 
 ## Repository Stats
@@ -13,26 +13,26 @@ _Last updated: 2026-12-04 14:37 UTC_
 |--------|-------|
 | 📁 Project Directories | 185 |
 | ⚙️ GitHub Actions Workflows | 71 |
-| 📝 Total Commits | 153873 |
+| 📝 Total Commits | 153936 |
 <!-- END_REPO_STATS -->
 
 ## Recent Activity
 <!-- START_RECENT_ACTIVITY -->
-- [`3e48cba0f6`](https://github.com/majixai/majixai.github.io/commit/3e48cba0f6b08ac3e8483a5fdd8ab0ac489da755) -- 2026-12-04 -- github-actions[bot] -- prediction: Update SPY market prediction - 2026-12-04 13:42:22 UTC -- [Open page](https://majixai.github.io/market_prediction/)
-- [`80a7d08177`](https://github.com/majixai/majixai.github.io/commit/80a7d08177329fd349dafd31976461bf87bd550c) -- 2026-12-04 -- github-actions[bot] -- data: Update projects.json - 2026-12-04 13:20:10 UTC -- [Open page](https://majixai.github.io/router/)
-- [`949ccd9b05`](https://github.com/majixai/majixai.github.io/commit/949ccd9b05dd48325d6fcb80acbb818a8612a1c0) -- 2026-12-04 -- financial-data[bot] -- data: update financial .dat files 2026-12-04T10:59:39Z [skip ci] -- [Open page](https://majixai.github.io/data/)
-- [`a2d0257f34`](https://github.com/majixai/majixai.github.io/commit/a2d0257f342f17ab8395d5747d6aae99762e2515) -- 2026-12-04 -- ixic-lstm[bot] -- ixic-lstm: ^IXIC projected=25417.87 — 2026-12-04 10:50 UTC -- [Open page](https://majixai.github.io/ixic_lstm_forecast/)
-- [`8b48e70e04`](https://github.com/majixai/majixai.github.io/commit/8b48e70e04f3bba155297f1c1221e3d30c21aff3) -- 2026-12-04 -- github-actions[bot] -- [AI Tensor Bot] Update Titan Matrix ML Forecasts -- [Open page](https://majixai.github.io/router/)
+- [`80310fc403`](https://github.com/majixai/majixai.github.io/commit/80310fc403bc09086fa645ba50af93e9b8644e6a) -- 2026-12-06 -- github-actions[bot] -- projection: Update S&P 500 closing projection - 2026-12-06 02:47:22 UTC -- [Open page](https://majixai.github.io/sp_closing_projection/)
+- [`4560d5417c`](https://github.com/majixai/majixai.github.io/commit/4560d5417c7c68bdafe8d9643917841aaaf3f744) -- 2026-12-06 -- github-actions[bot] -- prediction: Update SPY market prediction - 2026-12-06 01:54:46 UTC -- [Open page](https://majixai.github.io/market_prediction/)
+- [`306dd70cc3`](https://github.com/majixai/majixai.github.io/commit/306dd70cc3a716ba1ec3660ad9da248e09e6920c) -- 2026-12-06 -- github-actions[bot] -- data: Update commit_advisor insights – 2026-12-06 01:34:38 UTC -- [Open page](https://majixai.github.io/commit_advisor/)
+- [`f0e9c67a36`](https://github.com/majixai/majixai.github.io/commit/f0e9c67a3698baddeb838efb57ccbda06736cb8a) -- 2026-12-06 -- github-actions[bot] -- data: omnibus — neural snapshot 2026-12-06 00:03:02 UTC -- [Open page](https://majixai.github.io/data/)
+- [`16435766c2`](https://github.com/majixai/majixai.github.io/commit/16435766c211830cbf49a859ebde5bd7be83df43) -- 2026-12-06 -- github-actions[bot] -- data: omnibus — market prediction 2026-12-06 00:02:05 UTC -- [Open page](https://majixai.github.io/market_prediction/)
 <!-- END_RECENT_ACTIVITY -->
 
 ## Biggest Updates
 <!-- START_BIGGEST_UPDATES -->
-- **Biggest update today:** `8b48e70` — 2026-12-04 — **github-actions[bot]** — [AI Tensor Bot] Update Titan Matrix ML Forecasts  
-  _1003 lines changed (501+ / 502-)_
-- **Biggest update this week:** `3e4a431` — 2026-12-01 — **github-actions[bot]** — data: Update index data - 2026-12-01 17:23:20 UTC  
-  _75041 lines changed (73941+ / 1100-)_
-- **Biggest update this month:** `3e4a431` — 2026-12-01 — **github-actions[bot]** — data: Update index data - 2026-12-01 17:23:20 UTC  
-  _75041 lines changed (73941+ / 1100-)_
+- **Biggest update today:** `af9668a` — 2026-12-06 — **github-actions[bot]** — data: omnibus — sp projection 2026-12-06 00:02:05 UTC  
+  _788 lines changed (379+ / 409-)_
+- **Biggest update this week:** `d25e879` — 2026-12-05 — **github-actions[bot]** — data: Update index data - 2026-12-05 09:05:31 UTC  
+  _101946 lines changed (100856+ / 1090-)_
+- **Biggest update this month:** `d25e879` — 2026-12-05 — **github-actions[bot]** — data: Update index data - 2026-12-05 09:05:31 UTC  
+  _101946 lines changed (100856+ / 1090-)_
 - **Biggest update this quarter:** `384c757` — 2026-11-20 — **github-actions[bot]** — data: Update index data - 2026-11-20 08:26:12 UTC  
   _104246 lines changed (103145+ / 1101-)_
 - **Biggest update this year:** `70c685c` — 2026-05-29 — **majixai** — Merge branch 'main' into copilot/tradingview-integration-unified-feed-scaffold  
