@@ -1,6 +1,5 @@
 const fs = require("fs");
 const zlib = require("zlib");
-const crypto = require("crypto");
 
 const DB_PATH = "data/performer-images-db.json.gz";
 const API_URL = process.env.API_URL ||
@@ -27,21 +26,6 @@ function readDb() {
   } catch (error) {
     console.error("Could not read existing archive; starting a new archive:", error.message);
     return emptyDb();
-  }
-}
-
-function hashBuffer(buffer) {
-  return crypto.createHash("sha256").update(buffer).digest("hex");
-}
-
-async function fetchImageHash(url) {
-  if (!url) return null;
-  try {
-    const response = await fetch(url);
-    if (!response.ok) return null;
-    return hashBuffer(Buffer.from(await response.arrayBuffer()));
-  } catch (error) {
-    return null;
   }
 }
 
@@ -108,28 +92,24 @@ async function main() {
     performerCount++;
 
     if (!imageUrl) continue;
-    const byteHash = await fetchImageHash(imageUrl);
     const history = Array.isArray(db.imageHistory[id]) ? db.imageHistory[id] : [];
     const legacyFrames = history.map((frame) => typeof frame === "string" ? frame : frame.imageUrl);
     const alreadyHasUrl = legacyFrames.includes(imageUrl);
-    const alreadyHasHash = byteHash && history.some((frame) =>
-      typeof frame === "object" && frame.byteHash && frame.byteHash === byteHash
-    );
 
-    if (!alreadyHasUrl && !alreadyHasHash) {
-      history.push({ imageUrl, byteHash, capturedAt, observedAt });
+    if (!alreadyHasUrl) {
+      history.push({ imageUrl, capturedAt, observedAt });
       if (history.length > MAX_FRAMES) history.splice(0, history.length - MAX_FRAMES);
       db.imageHistory[id] = history;
       appended++;
     } else if (!history.length) {
-      history.push({ imageUrl, byteHash, capturedAt, observedAt });
+      history.push({ imageUrl, capturedAt, observedAt });
       db.imageHistory[id] = history;
       appended++;
     }
 
     const legacyKey = `${id}::${imageUrl.replace(/[?#].*$/, "")}`;
     if (!db.images[legacyKey]) {
-      db.images[legacyKey] = { id, username, imageUrl, byteHash, capturedAt };
+      db.images[legacyKey] = { id, username, imageUrl, capturedAt };
     }
   }
 
