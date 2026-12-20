@@ -1,4 +1,4 @@
-name: StreamHub Minute Archive & UI Database
+name: StreamHub Minute Append-Only Image Archive
 
 on:
   schedule:
@@ -8,9 +8,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: streamhub-image-archive
+  cancel-in-progress: false
+
 jobs:
-  archive-and-deduplicate:
+  archive-and-append:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,12 +25,12 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Fetch Live Performers and Append-merge up to 1000 Frames
+      - name: Fetch up to 15000 Live Performers and Append Image Snapshots
         env:
           API_URL: ${{ vars.STREAMHUB_API_URL || 'https://chaturbate.com/api/public/affiliates/onlinerooms/?wm=9cg6A&client_ip=request_ip&gender=f' }}
           TARGET_TOTAL: '15000'
           PAGE_SIZE: '500'
-          MAX_FRAMES_PER_PERFORMER: '1000'
+          FETCH_CONCURRENCY: '5'
         run: |
           node scripts/streamhub_archive.js
 

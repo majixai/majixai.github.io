@@ -96,10 +96,11 @@
       const performerMap = db.performers && typeof db.performers === "object" ? db.performers : {};
       let performers = Object.values(performerMap);
       const history = db.imageHistory || {};
+      const legacyImages = Object.values(db.images || {});
 
       if (!performers.length && db.images) {
         const map = {};
-        Object.values(db.images).forEach((frame) => {
+        legacyImages.forEach((frame) => {
           if (!frame?.id) return;
           if (!map[frame.id]) map[frame.id] = { id:frame.id, username:frame.username, status:"public", imageUrl:frame.imageUrl, viewers:0, tags:[], subject:"" };
         });
@@ -107,14 +108,32 @@
       }
 
       const normalizedHistory = {};
-      performers.forEach((p) => {
-        const frames = Array.isArray(history[p.id]) ? history[p.id] : [];
-        const urls = frames.map((frame) => typeof frame === "string" ? frame : frame.imageUrl).filter(Boolean);
-        if (!urls.length && p.imageUrl) urls.push(p.imageUrl);
-        normalizedHistory[p.id] = urls;
+      legacyImages.forEach((frame) => {
+        if (!frame?.id || !frame.imageUrl) return;
+        const id = String(frame.id).toLowerCase();
+        if (!normalizedHistory[id]) normalizedHistory[id] = [];
+        normalizedHistory[id].push({
+          imageUrl: frame.imageUrl,
+          capturedAt: Number(frame.capturedAt) || 0
+        });
       });
+      performers.forEach((p) => {
+        const id = String(p.id).toLowerCase();
+        const frames = Array.isArray(history[p.id]) ? history[p.id] : (Array.isArray(history[id]) ? history[id] : []);
+        const urls = frames.map((frame) => typeof frame === "string" ? { imageUrl:frame, capturedAt:0 } : frame).filter((frame) => frame.imageUrl);
+        const existing = normalizedHistory[id] || [];
+        const knownUrls = new Set(existing.map((frame) => frame.imageUrl));
+        urls.forEach((frame) => {
+          if (!knownUrls.has(frame.imageUrl)) existing.push(frame);
+        });
+        existing.sort((a,b) => a.capturedAt - b.capturedAt);
+        if (!existing.length && p.imageUrl) existing.push({ imageUrl:p.imageUrl, capturedAt:0 });
+        normalizedHistory[id] = existing;
+      });
+
       Object.entries(history).forEach(([id, frames]) => {
-        if (!normalizedHistory[id]) normalizedHistory[id] = (frames || []).map((frame) => typeof frame === "string" ? frame : frame.imageUrl).filter(Boolean);
+        const key = String(id).toLowerCase();
+        if (!normalizedHistory[key]) normalizedHistory[key] = (frames || []).map((frame) => typeof frame === "string" ? { imageUrl:frame, capturedAt:0 } : frame).filter((frame) => frame.imageUrl).sort((a,b) => a.capturedAt - b.capturedAt);
       });
 
       return { performers, history:normalizedHistory, updatedAt:db.updatedAt || "" };
@@ -168,7 +187,7 @@
     }
 
     function render() {
-      const q = state.query.toLower();
+      const q = state.query.toLowerCase();
       state.filtered = state.performers.filter((p) => !q || `${p.username||""} ${p.subject||""} ${(p.tags||[]).join(" ")}`.toLowerCase().includes(q));
       const pages = Math.max(1, Math.ceil(state.filtered.length / state.perPage));
       state.page = Math.min(state.page, pages);
@@ -176,8 +195,8 @@
       const pageItems = state.filtered.slice(start, start + state.perPage);
       const grid = document.getElementById("performer-grid");
       grid.innerHTML = pageItems.map((p) => {
-        const frames = state.imageHistory[p.id] || (p.imageUrl ? [p.imageUrl] : []);
-        const image = frames[0] || "https://placehold.co/320x240/0f172a/94a3b8?text=No+Preview";
+        const frames = state.imageHistory[String(p.id).toLowerCase()] || (p.imageUrl ? [p.imageUrl] : []);
+        const image = (typeof frames[0] === "string" ? frames[0] : frames[0]?.imageUrl) || "https://placehold.co/320x240/0f172a/94a3b8?text=No+Preview";
         return `
           <article data-performer="${escapeHtml(p.id)}" class="relative aspect-[4/3] overflow-hidden rounded-lg border border-slate-800 bg-slate-950 cursor-pointer hover:border-indigo-500">
             <img src="${escapeHtml(image)}" loading="lazy" alt="${escapeHtml(p.username)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/320x240/0f172a/94a3b8?text=No+Preview'">
@@ -215,10 +234,11 @@
     }
 
     function renderPreview() {
-      const frames = state.preview ? (state.imageHistory[state.preview.id] || []) : [];
+      const frames = state.preview ? (state.imageHistory[String(state.preview.id).toLowerCase()] || []) : [];
       if (!frames.length) return;
       state.previewIndex = (state.previewIndex + frames.length) % frames.length;
-      document.getElementById("preview-image").src = frames[state.previewIndex];
+      const frame = frames[state.previewIndex];
+      document.getElementById("preview-image").src = typeof frame === "string" ? frame : frame.imageUrl;
       document.getElementById("preview-count").textContent = `${state.previewIndex+1}/${frames.length}`;
     }
 

@@ -6,15 +6,15 @@ const API_URL = process.env.API_URL ||
   "https://chaturbate.com/api/public/affiliates/onlinerooms/?wm=9cg6A&client_ip=request_ip&gender=f&limit=500";
 const TARGET_TOTAL = Number(process.env.TARGET_TOTAL || 15000);
 const PAGE_SIZE = Number(process.env.PAGE_SIZE || 500);
-const MAX_FRAMES = Number(process.env.MAX_FRAMES_PER_PERFORMER || 1000);
+const FETCH_CONCURRENCY = Number(process.env.FETCH_CONCURRENCY || 5);
 
 function emptyDb() {
   return {
     updatedAt: "",
-    maxFramesPerPerformer: MAX_FRAMES,
     totalImages: 0,
     performers: {},
     imageHistory: {},
+    performerSnapshots: {},
     images: {}
   };
 }
@@ -24,19 +24,30 @@ function readDb() {
   try {
     return JSON.parse(zlib.gunzipSync(fs.readFileSync(DB_PATH)).toString("utf8"));
   } catch (error) {
-    console.error("Could not read existing archive; starting a new archive:", error.message);
-    return emptyDb();
+    throw new Error(`Could not read existing archive; refusing to replace it: ${error.message}`);
   }
 }
 
 async function fetchPage(offset) {
-  const separator = API_URL.includes("?") ? "&" : "?";
-  const response = await fetch(`${API_URL}${separator}limit=${PAGE_SIZE}&offset=${offset}`, {
-    headers: { "Accept": "application/json", "User-Agent": "MajixAI-StreamHub/1.0" }
-  });
-  if (!response.ok) throw new Error(`API HTTP ${response.status} at offset ${offset}`);
-  const payload = await response.json();
-  return Array.isArray(payload) ? payload : (payload.results || []);
+  const url = new URL(API_URL);
+  url.searchParams.set("limit", String(PAGE_SIZE));
+  url.searchParams.set("offset", String(offset));
+  let lastError;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { "Accept": "application/json", "User-Agent": "MajixAI-StreamHub/1.0" },
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!response.ok) throw new Error(`API HTTP ${response.status} at offset ${offset}`);
+      const payload = await response.json();
+      return Array.isArray(payload) ? payload : (payload.results || []);
+    } catch (error) {
+      lastError = error;
+      if (attempt < 4) await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+    }
+  }
+  throw lastError;
 }
 
 async function main() {
@@ -44,22 +55,42 @@ async function main() {
   const db = readDb();
   db.performers = db.performers || {};
   db.imageHistory = db.imageHistory || {};
+  db.performerSnapshots = db.performerSnapshots || {};
   db.images = db.images || {};
-  db.maxFramesPerPerformer = MAX_FRAMES;
 
   const collected = new Map();
-  const pageCount = Math.ceil(TARGET_TOTAL / PAGE_SIZE);
-
-  for (let page = 0; page < pageCount; page++) {
-    const offset = page * PAGE_SIZE;
-    try {
-      const rows = await fetchPage(offset);
-      for (const item of rows) collected.set(String(item.username || item.id || ""), item);
-      if (!rows.length) break;
-      await new Promise((resolve) => setTimeout(resolve, 150));
-    } catch (error) {
-      console.error(error.message);
+  for (const [key, frame] of Object.entries(db.images)) {
+    if (!frame || !frame.id || !frame.imageUrl) continue;
+    const id = String(frame.id).toLowerCase();
+    const history = Array.isArray(db.imageHistory[id]) ? db.imageHistory[id] : [];
+    if (!history.some((saved) =>
+      (typeof saved === "string" ? saved : saved.imageUrl) === frame.imageUrl
+    )) {
+      history.push({
+        imageUrl: frame.imageUrl,
+        capturedAt: Number(frame.capturedAt) || 0,
+        observedAt: frame.capturedAt ? new Date(Number(frame.capturedAt)).toISOString() : ""
+      });
     }
+    db.imageHistory[id] = history;
+  }
+
+  const pageCount = Math.ceil(TARGET_TOTAL / PAGE_SIZE);
+  for (let firstPage = 0; firstPage < pageCount; firstPage += FETCH_CONCURRENCY) {
+    const offsets = Array.from(
+      { length: Math.min(FETCH_CONCURRENCY, pageCount - firstPage) },
+      (_, index) => (firstPage + index) * PAGE_SIZE
+    );
+    const pages = await Promise.all(offsets.map((offset) => fetchPage(offset)));
+    let hasRows = false;
+    for (const rows of pages) {
+      if (rows.length) hasRows = true;
+      for (const item of rows) {
+        const key = String(item.username || item.slug || item.id || "").trim().toLowerCase();
+        if (key) collected.set(key, item);
+      }
+    }
+    if (!hasRows || collected.size >= TARGET_TOTAL) break;
   }
 
   let appended = 0;
@@ -70,8 +101,13 @@ async function main() {
   for (const item of collected.values()) {
     const username = String(item.username || item.slug || "").trim();
     if (!username) continue;
-    const id = String(item.id || username).trim();
-    const imageUrl = item.image_url || item.imageUrl || "";
+    const id = username.toLowerCase();
+    const sourceImageUrl = item.image_url || item.imageUrl || "";
+    const imageUrl = sourceImageUrl ? (() => {
+      const snapshotUrl = new URL(sourceImageUrl);
+      snapshotUrl.searchParams.set("streamhub_capture", String(capturedAt));
+      return snapshotUrl.toString();
+    })() : "";
     const performer = {
       id,
       username,
@@ -89,28 +125,25 @@ async function main() {
       updatedAt: observedAt
     };
     db.performers[id] = performer;
+    let snapshotKey = `${id}::${capturedAt}`;
+    let snapshotCollision = 1;
+    while (Object.prototype.hasOwnProperty.call(db.performerSnapshots, snapshotKey)) {
+      snapshotKey = `${id}::${capturedAt}::${snapshotCollision++}`;
+    }
+    db.performerSnapshots[snapshotKey] = performer;
     performerCount++;
 
     if (!imageUrl) continue;
     const history = Array.isArray(db.imageHistory[id]) ? db.imageHistory[id] : [];
-    const legacyFrames = history.map((frame) => typeof frame === "string" ? frame : frame.imageUrl);
-    const alreadyHasUrl = legacyFrames.includes(imageUrl);
-
-    if (!alreadyHasUrl) {
-      history.push({ imageUrl, capturedAt, observedAt });
-      if (history.length > MAX_FRAMES) history.splice(0, history.length - MAX_FRAMES);
-      db.imageHistory[id] = history;
-      appended++;
-    } else if (!history.length) {
-      history.push({ imageUrl, capturedAt, observedAt });
-      db.imageHistory[id] = history;
-      appended++;
+    history.push({ imageUrl, sourceImageUrl, capturedAt, observedAt });
+    db.imageHistory[id] = history;
+    let imageKey = `${id}::${capturedAt}`;
+    let collision = 1;
+    while (Object.prototype.hasOwnProperty.call(db.images, imageKey)) {
+      imageKey = `${id}::${capturedAt}::${collision++}`;
     }
-
-    const legacyKey = `${id}::${imageUrl.replace(/[?#].*$/, "")}`;
-    if (!db.images[legacyKey]) {
-      db.images[legacyKey] = { id, username, imageUrl, capturedAt };
-    }
+    db.images[imageKey] = { id, username, imageUrl, sourceImageUrl, capturedAt, observedAt };
+    appended++;
   }
 
   db.updatedAt = observedAt;
