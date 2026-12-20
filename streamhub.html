@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performer Stream Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background:#0f172a; color:#f8fafc; }
+    * { box-sizing:border-box; }
+    .scrollbar-thin::-webkit-scrollbar { width:5px; height:5px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background:#475569; border-radius:4px; }
+    .stream-frame { width:850px;height:480px;border:0;position:absolute;left:0;top:0;transform-origin:top left; }
+    .scale-viewport { position:relative;overflow:auto;background:#020617;touch-action:pan-x pan-y pinch-zoom; }
+  </style>
+</head>
+<body class="h-screen overflow-hidden">
+  <main class="h-full flex flex-col md:flex-row">
+    <section class="h-[46dvh] md:h-full md:w-[70%] p-1.5 flex flex-col border-b md:border-b-0 md:border-r border-slate-800">
+      <div id="stream-grid" class="grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-1.5 flex-1 min-h-0"></div>
+    </section>
+
+    <section class="h-[54dvh] md:h-full md:flex-1 flex flex-col min-h-0 bg-slate-900/95">
+      <header class="h-10 px-2 flex items-center gap-2 border-b border-slate-800 bg-slate-800/80">
+        <button id="sidebar-toggle" class="px-2 py-1 rounded bg-slate-700 text-xs" title="Toggle stream panel">
+          <i data-lucide="panel-right-close" class="w-4 h-4"></i>
+        </button>
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2 top-2 text-slate-400"></i>
+          <input id="search" type="search" placeholder="Search performers..." class="w-full pl-7 pr-2 py-1.5 rounded border border-slate-700 bg-slate-950 text-xs">
+        </div>
+        <select id="grid-columns" class="rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs">
+          <option value="2">2c</option><option value="3" selected>3c</option><option value="4">4c</option>
+          <option value="5">5c</option><option value="6">6c</option>
+        </select>
+        <span class="text-xs text-emerald-400 whitespace-nowrap"><span id="online">0</span>/<span id="total">0</span></span>
+      </header>
+
+      <div id="grid-scroll" class="flex-1 overflow-y-auto scrollbar-thin p-1.5">
+        <div id="performer-grid" class="grid gap-1.5" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+        <div id="empty" class="hidden h-48 items-center justify-center text-sm text-slate-500">No performers found</div>
+      </div>
+
+      <footer class="h-9 px-2 flex items-center justify-between border-t border-slate-800 bg-slate-800/80 text-xs">
+        <span><span id="range">0</span> of <span id="count">0</span></span>
+        <div class="flex items-center gap-1">
+          <button id="prev" class="p-1 rounded border border-slate-700 disabled:opacity-40"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <span><span id="page">1</span>/<span id="pages">1</span></span>
+          <button id="next" class="p-1 rounded border border-slate-700 disabled:opacity-40"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div id="preview" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/90 p-4">
+    <div class="w-full max-w-xl rounded-xl border border-indigo-500/40 bg-slate-900 overflow-hidden">
+      <div class="px-3 py-2 flex items-center justify-between border-b border-slate-700">
+        <div><span id="preview-name" class="font-bold"></span> <span id="preview-count" class="text-xs text-indigo-300 ml-2"></span></div>
+        <button id="preview-close" class="p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="preview-stage" class="relative aspect-[4/3] bg-black flex items-center justify-center overflow-hidden">
+        <img id="preview-image" class="w-full h-full object-contain" alt="">
+        <button id="preview-prev" class="absolute left-2 p-2 rounded-full bg-slate-950/80"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+        <button id="preview-next" class="absolute right-2 p-2 rounded-full bg-slate-950/80"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      </div>
+      <div class="px-3 py-2 flex justify-end">
+        <button id="preview-load" class="px-3 py-1.5 rounded bg-indigo-600 text-sm font-semibold">Load Stream</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      performers: [],
+      filtered: [],
+      imageHistory: {},
+      slots: [null, null, null, null],
+      page: 1,
+      perPage: 48,
+      query: "",
+      preview: null,
+      previewIndex: 0
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function refreshIcons() {
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function normalizeDb(db) {
+      const performerMap = db.performers && typeof db.performers === "object" ? db.performers : {};
+      let performers = Object.values(performerMap);
+      const history = db.imageHistory || {};
+
+      if (!performers.length && db.images) {
+        const map = {};
+        Object.values(db.images).forEach((frame) => {
+          if (!frame?.id) return;
+          if (!map[frame.id]) map[frame.id] = { id:frame.id, username:frame.username, status:"public", imageUrl:frame.imageUrl, viewers:0, tags:[], subject:"" };
+        });
+        performers = Object.values(map);
+      }
+
+      const normalizedHistory = {};
+      performers.forEach((p) => {
+        const frames = Array.isArray(history[p.id]) ? history[p.id] : [];
+        const urls = frames.map((frame) => typeof frame === "string" ? frame : frame.imageUrl).filter(Boolean);
+        if (!urls.length && p.imageUrl) urls.push(p.imageUrl);
+        normalizedHistory[p.id] = urls;
+      });
+      Object.entries(history).forEach(([id, frames]) => {
+        if (!normalizedHistory[id]) normalizedHistory[id] = (frames || []).map((frame) => typeof frame === "string" ? frame : frame.imageUrl).filter(Boolean);
+      });
+
+      return { performers, history:normalizedHistory, updatedAt:db.updatedAt || "" };
+    }
+
+    async function loadArchive() {
+      const response = await fetch("/data/performer-images-db.json.gz", { cache:"no-store" });
+      if (!response.ok) throw new Error("Archive HTTP " + response.status);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const text = pako.ungzip(bytes, { to:"string" });
+      const db = normalizeDb(JSON.parse(text));
+      state.performers = db.performers;
+      state.imageHistory = db.history;
+      render();
+      document.querySelector("title").textContent = `Performer Stream Hub • ${state.performers.length} performers`;
+    }
+
+    function setupStreamSlots() {
+      const grid = document.getElementById("stream-grid");
+      grid.innerHTML = "";
+      for (let i=0;i<4;i++) {
+        grid.insertAdjacentHTML("beforeend", `
+          <div class="relative min-h-0 rounded-lg border border-slate-800 bg-slate-950 overflow-hidden">
+            <div class="scale-viewport h-full flex items-center justify-center text-xs text-slate-600" data-slot="${i}">
+              Slot ${i+1} Empty
+            </div>
+            <div class="absolute bottom-0 inset-x-0 p-1 bg-slate-950/85 border-t border-slate-800 flex gap-1">
+              <input id="slot-message-${i}" value="👋" class="flex-1 min-w-0 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-xs">
+              <button data-send="${i}" class="px-2 py-1 rounded bg-indigo-600 text-xs">Send</button>
+            </div>
+          </div>
+        `);
+      }
+    }
+
+    function loadPerformer(id) {
+      const performer = state.performers.find((p) => String(p.id) === String(id));
+      if (!performer) return;
+      let slot = state.slots.findIndex((p) => p === null);
+      if (slot < 0) slot = 0;
+      state.slots[slot] = performer;
+      const viewport = document.querySelector(`[data-slot="${slot}"]`);
+      viewport.innerHTML = `<iframe class="stream-frame" src="https://chaturbate.com/embed/${encodeURIComponent(performer.username)}/?wm=9cg6A&tour=dTm0&disable_sound=1" allow="autoplay; fullscreen"></iframe>`;
+    }
+
+    function sendMessage(slot) {
+      const card = document.querySelector(`[data-slot="${slot}"]`);
+      const iframe = card?.querySelector("iframe");
+      const message = document.getElementById(`slot-message-${slot}`).value || "👋";
+      if (iframe) iframe.contentWindow.postMessage({type:"CHAT_MESSAGE",message,username:state.slots[slot]?.username || ""},"*");
+    }
+
+    function render() {
+      const q = state.query.toLower();
+      state.filtered = state.performers.filter((p) => !q || `${p.username||""} ${p.subject||""} ${(p.tags||[]).join(" ")}`.toLowerCase().includes(q));
+      const pages = Math.max(1, Math.ceil(state.filtered.length / state.perPage));
+      state.page = Math.min(state.page, pages);
+      const start = (state.page - 1) * state.perPage;
+      const pageItems = state.filtered.slice(start, start + state.perPage);
+      const grid = document.getElementById("performer-grid");
+      grid.innerHTML = pageItems.map((p) => {
+        const frames = state.imageHistory[p.id] || (p.imageUrl ? [p.imageUrl] : []);
+        const image = frames[0] || "https://placehold.co/320x240/0f172a/94a3b8?text=No+Preview";
+        return `
+          <article data-performer="${escapeHtml(p.id)}" class="relative aspect-[4/3] overflow-hidden rounded-lg border border-slate-800 bg-slate-950 cursor-pointer hover:border-indigo-500">
+            <img src="${escapeHtml(image)}" loading="lazy" alt="${escapeHtml(p.username)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/320x240/0f172a/94a3b8?text=No+Preview'">
+            <button data-preview="${escapeHtml(p.id)}" class="absolute left-1 bottom-7 px-1.5 py-0.5 rounded bg-slate-950/85 text-[10px] text-indigo-300 border border-slate-700">1/${frames.length}</button>
+            <div class="absolute inset-x-0 bottom-0 px-1.5 py-1 flex justify-between bg-gradient-to-t from-slate-950 to-transparent">
+              <span class="truncate text-xs font-bold">${escapeHtml(p.username)}</span>
+              ${p.age ? `<span class="px-1 rounded bg-indigo-600 text-[10px]">${p.age}</span>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("total").textContent = state.performers.length;
+      document.getElementById("online").textContent = state.performers.filter((p) => String(p.status).toLowerCase() !== "offline").length;
+      document.getElementById("count").textContent = state.filtered.length;
+      document.getElementById("range").textContent = state.filtered.length ? `${start+1}-${Math.min(state.filtered.length,start+pageItems.length)}` : "0";
+      document.getElementById("page").textContent = state.page;
+      document.getElementById("pages").textContent = pages;
+      document.getElementById("prev").disabled = state.page <= 1;
+      document.getElementById("next").disabled = state.page >= pages;
+      document.getElementById("empty").classList.toggle("hidden", state.filtered.length !== 0);
+      document.getElementById("empty").classList.toggle("flex", state.filtered.length === 0);
+      refreshIcons();
+    }
+
+    function openPreview(id) {
+      const performer = state.performers.find((p) => String(p.id) === String(id));
+      if (!performer) return;
+      state.preview = performer;
+      state.previewIndex = 0;
+      document.getElementById("preview").classList.remove("hidden");
+      document.getElementById("preview").classList.add("flex");
+      document.getElementById("preview-name").textContent = performer.username;
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const frames = state.preview ? (state.imageHistory[state.preview.id] || []) : [];
+      if (!frames.length) return;
+      state.previewIndex = (state.previewIndex + frames.length) % frames.length;
+      document.getElementById("preview-image").src = frames[state.previewIndex];
+      document.getElementById("preview-count").textContent = `${state.previewIndex+1}/${frames.length}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setupStreamSlots();
+      document.getElementById("search").addEventListener("input",(event) => { state.query=event.target.value||""; state.page=1; render(); });
+      document.getElementById("grid-columns").addEventListener("change",(event) => {
+        document.getElementById("performer-grid").style.gridTemplateColumns=`repeat(${event.target.value},minmax(0,1fr))`;
+      });
+      document.getElementById("prev").addEventListener("click",()=>{ if(state.page>1){state.page--;render();} });
+      document.getElementById("next").addEventListener("click",()=>{state.page++;render();});
+      document.getElementById("performer-grid").addEventListener("click",(event) => {
+        const preview = event.target.closest("[data-preview]");
+        if (preview) { event.stopPropagation(); openPreview(preview.dataset.preview); return; }
+        const card = event.target.closest("[data-performer]");
+        if (card) loadPerformer(card.dataset.performer);
+      });
+      document.getElementById("stream-grid").addEventListener("click",(event)=>{
+        const button=event.target.closest("[data-send]");
+        if(button) sendMessage(Number(button.dataset.send));
+      });
+      document.getElementById("preview-close").addEventListener("click",()=>document.getElementById("preview").classList.add("hidden"));
+      document.getElementById("preview-prev").addEventListener("click",()=>{state.previewIndex--;renderPreview();});
+      document.getElementById("preview-next").addEventListener("click",()=>{state.previewIndex++;renderPreview();});
+      document.getElementById("preview-load").addEventListener("click",()=>{ if(state.preview){document.getElementById("preview").classList.add("hidden");loadPerformer(state.preview.id);} });
+      document.getElementById("sidebar-toggle").addEventListener("click",()=>{
+        const streams=document.querySelector("main > section:first-child");
+        streams.classList.toggle("hidden");
+      });
+      loadArchive().catch((error) => {
+        document.getElementById("empty").textContent = "Could not load compressed archive";
+        document.getElementById("empty").classList.remove("hidden");
+        document.getElementById("empty").classList.add("flex");
+        console.error(error);
+      });
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>

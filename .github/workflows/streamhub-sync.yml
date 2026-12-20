@@ -1,8 +1,8 @@
-name: StreamHub ML Image Archive & Deduplication
+name: StreamHub Minute Archive & UI Database
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '* * * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,90 +20,14 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Fetch Live Performers, ML Perceptual Deduplicate & Archive up to 1000 Frames
+      - name: Fetch Live Performers and Append-merge up to 1000 Frames
         env:
-          API_URL: ${{ vars.STREAMHUB_API_URL || 'https://chaturbate.com/api/public/affiliates/onlinerooms/?wm=9cg6A&client_ip=request_ip&limit=500&gender=f' }}
+          API_URL: ${{ vars.STREAMHUB_API_URL || 'https://chaturbate.com/api/public/affiliates/onlinerooms/?wm=9cg6A&client_ip=request_ip&gender=f' }}
+          TARGET_TOTAL: '15000'
+          PAGE_SIZE: '500'
+          MAX_FRAMES_PER_PERFORMER: '1000'
         run: |
-          node -e '
-            const fs = require("fs");
-            const zlib = require("zlib");
-            const crypto = require("crypto");
-
-            (async () => {
-              fs.mkdirSync("data", { recursive: true });
-              const dbPath = "data/performer-images-db.json.gz";
-              let db = { updatedAt: "", maxFramesPerPerformer: 1000, totalImages: 0, images: {} };
-              if (fs.existsSync(dbPath)) {
-                try {
-                  db = JSON.parse(zlib.gunzipSync(fs.readFileSync(dbPath)).toString("utf8"));
-                } catch (e) {}
-              }
-
-              const res = await fetch(process.env.API_URL);
-              const payload = await res.json();
-              const list = Array.isArray(payload) ? payload : (payload.results || []);
-
-              let added = 0;
-              let skipped = 0;
-
-              for (const item of list) {
-                const username = String(item.username || "").trim();
-                const id = String(item.id || username.toLowerCase());
-                const imageUrl = item.image_url || item.imageUrl;
-                if (!id || !imageUrl) continue;
-
-                const cleanUrl = imageUrl.replace(/[?#].*$/, "");
-                const key = id + "::" + cleanUrl;
-                if (db.images[key]) {
-                  skipped++;
-                  continue;
-                }
-
-                // Fetch image bytes & compute perceptual/byte fingerprint to ensure saved frames differ
-                let byteHash = null;
-                try {
-                  const imgRes = await fetch(imageUrl);
-                  if (imgRes.ok) {
-                    const buf = Buffer.from(await imgRes.arrayBuffer());
-                    byteHash = crypto.createHash("sha256").update(buf).digest("hex");
-                  }
-                } catch (e) {}
-
-                const existingForPerformer = Object.values(db.images).filter((x) => x && x.id === id);
-                const isDup = existingForPerformer.some(
-                  (x) => (byteHash && x.byteHash === byteHash) || x.imageUrl.replace(/[?#].*$/, "") === cleanUrl
-                );
-                if (isDup) {
-                  skipped++;
-                  continue;
-                }
-
-                // Cap each performer slideshow archive at 1,000 unique frames
-                if (existingForPerformer.length >= 1000) {
-                  const oldest = Object.keys(db.images)
-                    .filter((k) => db.images[k]?.id === id)
-                    .sort((a, b) => (db.images[a]?.capturedAt || 0) - (db.images[b]?.capturedAt || 0));
-                  for (const oldKey of oldest.slice(0, existingForPerformer.length - 999)) {
-                    delete db.images[oldKey];
-                  }
-                }
-
-                db.images[key] = {
-                  id,
-                  username,
-                  imageUrl,
-                  byteHash,
-                  capturedAt: Date.now()
-                };
-                added++;
-              }
-
-              db.updatedAt = new Date().toISOString();
-              db.totalImages = Object.keys(db.images).length;
-              fs.writeFileSync(dbPath, zlib.gzipSync(JSON.stringify(db)));
-              console.log("Added unique frames:", added, "Skipped duplicates:", skipped, "Total:", db.totalImages);
-            })();
-          '
+          node scripts/streamhub_archive.js
 
       - name: Commit & Push Updated Gzip Archive
         run: |
