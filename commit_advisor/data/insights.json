@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:10:32.015734+00:00",
+  "generatedAt": "2026-12-21T03:43:20.298909+00:00",
   "commitCount": 100,
   "authorFilter": "all",
   "topDirectories": [
@@ -13,27 +13,27 @@
     },
     {
       "name": "market_prediction",
-      "count": 30
+      "count": 32
     },
     {
       "name": "sp_closing_projection",
       "count": 30
     },
     {
-      "name": "dji_ohlc_tensorflow",
-      "count": 16
-    },
-    {
       "name": "tradingview_integration",
       "count": 13
     },
     {
+      "name": "dji_ohlc_tensorflow",
+      "count": 12
+    },
+    {
       "name": "fintst",
-      "count": 7
+      "count": 8
     },
     {
       "name": "commit_advisor",
-      "count": 3
+      "count": 4
     },
     {
       "name": "scripts",
@@ -51,15 +51,15 @@
     },
     {
       "ext": "json",
-      "count": 110
+      "count": 107
     },
     {
       "ext": "png",
-      "count": 30
+      "count": 31
     },
     {
       "ext": "yml",
-      "count": 9
+      "count": 10
     },
     {
       "ext": "md",
@@ -77,11 +77,11 @@
   "topAuthors": [
     {
       "name": "github-actions[bot]",
-      "count": 83
+      "count": 82
     },
     {
       "name": "AI-Forecaster-Bot",
-      "count": 7
+      "count": 8
     },
     {
       "name": "jinxai-tensor[bot]",
@@ -97,16 +97,20 @@
     }
   ],
   "commitsByWeekday": {
-    "Sunday": 75,
-    "Saturday": 25
+    "Monday": 8,
+    "Sunday": 79,
+    "Saturday": 13
   },
   "commitsByHour": {
+    "2": 4,
+    "1": 6,
+    "23": 6,
     "22": 6,
     "21": 10,
-    "20": 6,
-    "19": 9,
-    "18": 8,
-    "17": 6,
+    "20": 5,
+    "19": 8,
+    "18": 1,
+    "17": 3,
     "16": 3,
     "15": 8,
     "14": 1,
@@ -121,31 +125,29 @@
     "5": 2,
     "4": 6,
     "3": 2,
-    "2": 2,
-    "0": 6,
-    "23": 2
+    "0": 6
   },
   "topKeywords": [
     "utc",
     "data",
     "update",
     "omnibus",
-    "projection",
     "prediction",
-    "ohlc",
+    "projection",
     "forecast",
     "skip",
-    "snapshot",
+    "ohlc",
     "market",
+    "snapshot",
     "tensor",
     "archive",
-    "dji",
-    "scheduled",
     "performer",
     "chore",
     "actions",
     "unique",
-    "frames"
+    "frames",
+    "dji",
+    "scheduled"
   ],
   "recommendations": [
     {
@@ -163,7 +165,7 @@
       "id": "commit-cadence",
       "category": "Cadence",
       "title": "Commit Rhythm",
-      "detail": "Most commits land on **Sunday**; **Saturday** sees the least activity. Distributing work more evenly can reduce integration risk.",
+      "detail": "Most commits land on **Sunday**; **Monday** sees the least activity. Distributing work more evenly can reduce integration risk.",
       "priority": "medium",
       "tags": [
         "process"
@@ -203,6 +205,134 @@
     }
   ],
   "recentCommits": [
+    {
+      "sha": "01dbfcc8d10f73aed365652d56e95ea791cb32d5",
+      "shortSha": "01dbfcc",
+      "date": "2026-12-21T02:35:33Z",
+      "message": "AI Forecast & Ledger Sync [skip ci]",
+      "author": "AI-Forecaster-Bot",
+      "files": [
+        "fintst/Copy_Of_Ledger.yml"
+      ]
+    },
+    {
+      "sha": "a741d6b76dab9416e87c7d5263df7feb86e1b16f",
+      "shortSha": "a741d6b",
+      "date": "2026-12-21T02:20:30Z",
+      "message": "prediction: Update SPY market prediction - 2026-12-21 02:20:30 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "market_prediction/latest_prediction.json",
+        "market_prediction/market_prediction_output.png"
+      ]
+    },
+    {
+      "sha": "8a9be9c3a24e61cce4eff4f3bcad63d732e4710b",
+      "shortSha": "8a9be9c",
+      "date": "2026-12-21T01:44:26Z",
+      "message": "data: omnibus \u2014 neural snapshot 2026-12-21 01:44:26 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "data/neural/snapshot.json"
+      ]
+    },
+    {
+      "sha": "c9f87150b38f6f140067f5d6f85e7fa2e536bef0",
+      "shortSha": "c9f8715",
+      "date": "2026-12-21T01:44:05Z",
+      "message": "data: omnibus \u2014 tensor forecast 2026-12-21 01:44:05 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "tradingview_integration/data/tensor_forecast.json"
+      ]
+    },
+    {
+      "sha": "af8a369af3db902bb237d97fe4b94a8ca1d73777",
+      "shortSha": "af8a369",
+      "date": "2026-12-21T01:43:40Z",
+      "message": "data: omnibus \u2014 sp projection 2026-12-21 01:43:40 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "sp_closing_projection/latest_projection.json",
+        "sp_closing_projection/sp_closing_projection_output.png"
+      ]
+    },
+    {
+      "sha": "0f524f038f5ca1d9d52751e2d6034fed6b525037",
+      "shortSha": "0f524f0",
+      "date": "2026-12-21T01:43:32Z",
+      "message": "data: omnibus \u2014 market prediction 2026-12-21 01:43:32 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "market_prediction/latest_prediction.json",
+        "market_prediction/market_prediction_output.png"
+      ]
+    },
+    {
+      "sha": "151f4d0136f33af54914d43adb63433225734b9b",
+      "shortSha": "151f4d0",
+      "date": "2026-12-21T01:43:23Z",
+      "message": "data: omnibus \u2014 yfinance snapshot 2026-12-21 01:43:23 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "data/crypto/snapshot.json",
+        "data/financials/snapshot.json",
+        "data/indices/snapshot.json",
+        "data/tech/snapshot.json"
+      ]
+    },
+    {
+      "sha": "856d6e379ce8103466dd207e1f1e56b9f58dd068",
+      "shortSha": "856d6e3",
+      "date": "2026-12-21T01:00:50Z",
+      "message": "projection: Update S&P 500 closing projection - 2026-12-21 01:00:50 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "sp_closing_projection/latest_projection.json",
+        "sp_closing_projection/sp_closing_projection_output.png"
+      ]
+    },
+    {
+      "sha": "97d78f60d6188e90480e45d3449de76083dda25b",
+      "shortSha": "97d78f6",
+      "date": "2026-12-20T23:58:17Z",
+      "message": "chore(actions): archive unique performer frames [skip ci]",
+      "author": "github-actions[bot]",
+      "files": [
+        "data/performer-images-db.json.gz"
+      ]
+    },
+    {
+      "sha": "e2491e75250cd59e17e07a405f9ea9af017abd7e",
+      "shortSha": "e2491e7",
+      "date": "2026-12-20T23:30:35Z",
+      "message": "AI Forecast & Ledger Sync [skip ci]",
+      "author": "AI-Forecaster-Bot",
+      "files": [
+        "fintst/Copy_Of_Ledger.yml"
+      ]
+    },
+    {
+      "sha": "46f70706438650e21e7da75cfb82b3f14ebf486c",
+      "shortSha": "46f7070",
+      "date": "2026-12-20T23:15:20Z",
+      "message": "prediction: Update SPY market prediction - 2026-12-20 23:15:20 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "market_prediction/latest_prediction.json",
+        "market_prediction/market_prediction_output.png"
+      ]
+    },
+    {
+      "sha": "ffb02b0b56440e54d09f32d816595f3b64a73cfe",
+      "shortSha": "ffb02b0",
+      "date": "2026-12-20T23:10:32Z",
+      "message": "data: Update commit_advisor insights \u2013 2026-12-20 23:10:32 UTC",
+      "author": "github-actions[bot]",
+      "files": [
+        "commit_advisor/data/insights.json"
+      ]
+    },
     {
       "sha": "e71def369d4b10d4de22e85a7c01ef8367576b9d",
       "shortSha": "e71def3",
@@ -397,134 +527,6 @@
         "README.md",
         "latest_commit/README.md",
         "latest_commit/data.json"
-      ]
-    },
-    {
-      "sha": "5c6bb258df8c78e249fbafd29c37c575bb10e776",
-      "shortSha": "5c6bb25",
-      "date": "2026-12-20T18:42:10Z",
-      "message": "projection: Update S&P 500 closing projection - 2026-12-20 18:42:10 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "sp_closing_projection/latest_projection.json",
-        "sp_closing_projection/sp_closing_projection_output.png"
-      ]
-    },
-    {
-      "sha": "6a474e14770ffe7636380252b5a32cb73644d388",
-      "shortSha": "6a474e1",
-      "date": "2026-12-20T17:35:52Z",
-      "message": "dji-ohlc: TF OHLC update [scheduled] \u2014 2026-12-20 17:35 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "dji_ohlc_tensorflow/output/dji_ohlc_feedback.json",
-        "dji_ohlc_tensorflow/output/dji_ohlc_results.json"
-      ]
-    },
-    {
-      "sha": "731c0995381a6035daac54a51c84c51f8297e17c",
-      "shortSha": "731c099",
-      "date": "2026-12-20T17:33:15Z",
-      "message": "chore(actions): archive unique performer frames [skip ci]",
-      "author": "github-actions[bot]",
-      "files": [
-        "data/performer-images-db.json.gz"
-      ]
-    },
-    {
-      "sha": "72f05b8ad9b705d9c45bb4074814d432de012acf",
-      "shortSha": "72f05b8",
-      "date": "2026-12-20T17:04:34Z",
-      "message": "[JINXAI Tensor] Update forecast 2026-12-20T17:04:34Z",
-      "author": "jinxai-tensor[bot]",
-      "files": [
-        "tradingview_integration/data/tensor_forecast.json"
-      ]
-    },
-    {
-      "sha": "0f32c4b28b8a7c8705dabec75ac909e7cec7cae6",
-      "shortSha": "0f32c4b",
-      "date": "2026-12-20T16:50:45Z",
-      "message": "data: Update commit_advisor insights \u2013 2026-12-20 16:50:45 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "commit_advisor/data/insights.json"
-      ]
-    },
-    {
-      "sha": "ea630e70beaefc11b833317a746607039102c498",
-      "shortSha": "ea630e7",
-      "date": "2026-12-20T16:11:28Z",
-      "message": "AI Forecast & Ledger Sync [skip ci]",
-      "author": "AI-Forecaster-Bot",
-      "files": [
-        "fintst/Copy_Of_Ledger.yml"
-      ]
-    },
-    {
-      "sha": "3c261b2a84787ff210b9e6e91973540349e03622",
-      "shortSha": "3c261b2",
-      "date": "2026-12-20T16:00:06Z",
-      "message": "prediction: Update SPY market prediction - 2026-12-20 16:00:06 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "market_prediction/latest_prediction.json",
-        "market_prediction/market_prediction_output.png"
-      ]
-    },
-    {
-      "sha": "a71787784c1a32822f2c23508cdf323d82d66559",
-      "shortSha": "a717877",
-      "date": "2026-12-20T15:51:29Z",
-      "message": "data: omnibus \u2014 neural snapshot 2026-12-20 15:51:29 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "data/neural/snapshot.json"
-      ]
-    },
-    {
-      "sha": "d5efbf0740d866f679f5a5efa634dd1f76c2caa9",
-      "shortSha": "d5efbf0",
-      "date": "2026-12-20T15:49:47Z",
-      "message": "data: omnibus \u2014 market prediction 2026-12-20 15:49:47 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "market_prediction/latest_prediction.json",
-        "market_prediction/market_prediction_output.png"
-      ]
-    },
-    {
-      "sha": "1ead2c2236eee82ce8fdec63dfb42f3b06a5af79",
-      "shortSha": "1ead2c2",
-      "date": "2026-12-20T15:49:44Z",
-      "message": "data: omnibus \u2014 tensor forecast 2026-12-20 15:49:44 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "tradingview_integration/data/tensor_forecast.json"
-      ]
-    },
-    {
-      "sha": "7c22a5c823f8ed66ae48c5936ced3483bead8db9",
-      "shortSha": "7c22a5c",
-      "date": "2026-12-20T15:49:41Z",
-      "message": "data: omnibus \u2014 sp projection 2026-12-20 15:49:41 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "sp_closing_projection/latest_projection.json",
-        "sp_closing_projection/sp_closing_projection_output.png"
-      ]
-    },
-    {
-      "sha": "ae8e57b38b2ffa786fc417bb5b2cd783cac90ca9",
-      "shortSha": "ae8e57b",
-      "date": "2026-12-20T15:49:34Z",
-      "message": "data: omnibus \u2014 yfinance snapshot 2026-12-20 15:49:34 UTC",
-      "author": "github-actions[bot]",
-      "files": [
-        "data/crypto/snapshot.json",
-        "data/financials/snapshot.json",
-        "data/indices/snapshot.json",
-        "data/tech/snapshot.json"
       ]
     }
   ]
