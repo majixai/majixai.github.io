@@ -1181,36 +1181,36 @@ variety of higher-order signals.
 ---
 
 <!-- AUTO-UPDATE-START -->
-_Last updated: 2026-12-31 21:03 UTC_
+_Last updated: 2027-01-01 01:58 UTC_
 
 ### Live Market Snapshot  (yfinance · Yahoo Finance chart fallback)
 
 | Ticker | Exch | Price | Chg | Chg% | Mom-5b | RSI~ | Src | Updated |
 |--------|------|-------|-----|------|--------|------|-----|---------|
-| [SPY](https://finance.yahoo.com/quote/SPY) | NYSEARCA | $723.37 | -6.2045 | -0.8504% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [QQQ](https://finance.yahoo.com/quote/QQQ) | NASDAQ | $662.52 | -14.74 | -2.1764% | ─ | — | yahoo_chart | 2026-12-31 21:03 UTC |
-| [DIA](https://finance.yahoo.com/quote/DIA) | NYSEARCA | $494.26 | -4.37 | -0.8764% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [IWM](https://finance.yahoo.com/quote/IWM) | NYSEARCA | $259.96 | -2.42 | -0.9223% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [AAPL](https://finance.yahoo.com/quote/AAPL) | NASDAQ | $337.33 | -2.57 | -0.7561% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [MSFT](https://finance.yahoo.com/quote/MSFT) | NASDAQ | $457.31 | -4.24 | -0.9186% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [GOOGL](https://finance.yahoo.com/quote/GOOGL) | NASDAQ | $281.25 | -0.75 | -0.266% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [AMZN](https://finance.yahoo.com/quote/AMZN) | NASDAQ | $270.02 | -1.88 | -0.6914% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [TSLA](https://finance.yahoo.com/quote/TSLA) | NASDAQ | $389.99 | 3.1873 | 0.824% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [NVDA](https://finance.yahoo.com/quote/NVDA) | NASDAQ | $134.85 | -1.13 | -0.831% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [META](https://finance.yahoo.com/quote/META) | NASDAQ | $703.13 | -1.8837 | -0.2672% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [JPM](https://finance.yahoo.com/quote/JPM) | NYSE | $305.305 | -3.038 | -0.9853% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [BAC](https://finance.yahoo.com/quote/BAC) | NYSE | $46.485 | -0.2349 | -0.5028% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [GS](https://finance.yahoo.com/quote/GS) | NYSE | $797.32 | -4.75 | -0.5922% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [XOM](https://finance.yahoo.com/quote/XOM) | NYSE | $163.51 | 1.6 | 0.9882% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [GLD](https://finance.yahoo.com/quote/GLD) | NYSEARCA | $326.93 | 4.7 | 1.4586% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [SLV](https://finance.yahoo.com/quote/SLV) | NYSEARCA | $38.0426 | 1.6226 | 4.4552% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [TLT](https://finance.yahoo.com/quote/TLT) | NASDAQ | $77.79 | -1.21 | -1.5316% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [VIX](https://finance.yahoo.com/quote/^VIX) | INDEXCBOE | $17.92 | 1.11 | 6.6032% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
-| [BTC-USD](https://finance.yahoo.com/quote/BTC-USD) | CRYPTO | $49195.2109 | -752.7305 | -1.507% | ─ | — | yfinance | 2026-12-31 21:03 UTC |
+| [SPY](https://finance.yahoo.com/quote/SPY) | NYSEARCA | $723.41 | -6.1645 | -0.8449% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [QQQ](https://finance.yahoo.com/quote/QQQ) | NASDAQ | $662.52 | -7.11 | -1.0618% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [DIA](https://finance.yahoo.com/quote/DIA) | NYSEARCA | $494.26 | -4.37 | -0.8764% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [IWM](https://finance.yahoo.com/quote/IWM) | NYSEARCA | $259.94 | -2.44 | -0.9299% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [AAPL](https://finance.yahoo.com/quote/AAPL) | NASDAQ | $337.33 | -2.57 | -0.7561% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [MSFT](https://finance.yahoo.com/quote/MSFT) | NASDAQ | $457.31 | -4.24 | -0.9186% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [GOOGL](https://finance.yahoo.com/quote/GOOGL) | NASDAQ | $281.25 | -0.75 | -0.266% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [AMZN](https://finance.yahoo.com/quote/AMZN) | NASDAQ | $270.02 | -1.88 | -0.6914% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [TSLA](https://finance.yahoo.com/quote/TSLA) | NASDAQ | $389.99 | 3.1873 | 0.824% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [NVDA](https://finance.yahoo.com/quote/NVDA) | NASDAQ | $134.85 | -1.13 | -0.831% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [META](https://finance.yahoo.com/quote/META) | NASDAQ | $703.13 | -1.8837 | -0.2672% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [JPM](https://finance.yahoo.com/quote/JPM) | NYSE | $305.29 | -3.053 | -0.9901% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [BAC](https://finance.yahoo.com/quote/BAC) | NYSE | $46.49 | -0.2299 | -0.4921% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [GS](https://finance.yahoo.com/quote/GS) | NYSE | $797.02 | -5.05 | -0.6296% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [XOM](https://finance.yahoo.com/quote/XOM) | NYSE | $163.73 | 1.82 | 1.1241% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [GLD](https://finance.yahoo.com/quote/GLD) | NYSEARCA | $326.88 | 4.65 | 1.4431% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [SLV](https://finance.yahoo.com/quote/SLV) | NYSEARCA | $38.03 | 1.61 | 4.4206% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [TLT](https://finance.yahoo.com/quote/TLT) | NASDAQ | $77.79 | -1.21 | -1.5316% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [VIX](https://finance.yahoo.com/quote/^VIX) | INDEXCBOE | $17.69 | 0.88 | 5.235% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
+| [BTC-USD](https://finance.yahoo.com/quote/BTC-USD) | CRYPTO | $49138.1016 | -177.6602 | -0.3603% | ─ | — | yfinance | 2027-01-01 01:58 UTC |
 
 #### Market Breadth
 - Advancing: **5** / 20  | Declining: **15**  | Unchanged: 0
-- Composite score: **-789.93**  | Avg RSI proxy: 0.0
+- Composite score: **-207.59**  | Avg RSI proxy: 0.0
 - Positive momentum (5b): 0  | Negative: 0
 
 <!-- AUTO-UPDATE-END -->
